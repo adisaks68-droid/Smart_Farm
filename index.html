@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#124b3f">
+<title>Smart Farm · Node C</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#193d36;font:15px/1.5 "Noto Sans Thai",Tahoma,system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #e39a32;outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}h1,h2,h3,p{margin:0}svg{display:block;flex:none}.wrap{max-width:1140px;margin:auto;padding:0 26px}header{background:#fff;border-bottom:1px solid #dfe9e3}header .wrap,.row,.meta,.left,.topline,.tag,.net,.btn,.brand,.tools{display:flex;align-items:center;gap:10px}.row,header .wrap,.topline{justify-content:space-between}header .wrap{min-height:72px}.brand{font-size:22px;letter-spacing:-.7px;font-weight:750;color:#123e32}.brand b{color:#19895e}.brand span{border-left:1px solid #d9e0dc;font-size:13px;margin-left:5px;padding-left:15px;letter-spacing:1px}.net{font-size:13px;color:#386457;gap:6px}.net svg,.tag svg{width:17px;height:17px}.led{width:8px;height:8px;display:inline-block;border-radius:50%;background:#91a09b;flex:none}#live.ok,.ok .led,.active .led{background:#20aa70;box-shadow:0 0 0 4px #25ae7418}.rule{height:16px;width:1px;background:#dee4e1;margin:0 7px}.banner{background:#114e43;position:relative;overflow:hidden;border-radius:23px;margin-top:24px;color:white;isolation:isolate}.scenery{mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:65%}.banner .text{padding:28px 32px 30px}.intro{font-size:13px;color:#b0dfc8;letter-spacing:.3px;font-weight:500}.intro b{color:#ffe8a6;font-weight:600}.banner h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.45;margin:5px 0 15px}.meta{gap:9px;flex-wrap:wrap}.tag{padding:6px 12px;font-size:13px;border-radius:9px;background:#ffffff17;color:#f7fff9;gap:7px;backdrop-filter:blur(7px)}.tag.hot{background:#ffdd90;color:#613e0e}.topline{margin:24px 0 13px}.topline h2,.panel h2{font-size:19px;letter-spacing:-.3px}.sub,.small{color:#587268;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel,.demo{background:white;border:1px solid #dce6e0;border-radius:19px;padding:21px;box-shadow:0 3px 6px #1b503004}.card .ico{background:var(--tint);color:var(--ink);border-radius:14px;padding:11px}.card .ico svg{width:27px;height:27px}.card .top{display:flex;align-items:center;justify-content:space-between;gap:5px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.35px;color:var(--ink)}.left{gap:12px}h3{font-size:19px;font-weight:700;letter-spacing:-.5px;line-height:1.45}.state{display:flex;align-items:center;gap:7px;background:#f0f3f2;color:#586962;border-radius:30px;padding:6px 11px;font-size:13px;font-weight:650;white-space:nowrap}.state.active{color:#14754d;background:#e0f7ea}.warn{background:#fff1d8;color:#925808}.warn .led{background:#e5a245}.desc{color:#5c7269;font-size:13px;min-height:24px;margin:15px 0 12px}.settings{margin:0 0 14px;padding:12px 0 0;border-top:1px solid #edf0ef}.settings .row{gap:7px}.settings .small{font-size:12px}.modes{display:flex;gap:2px;border-radius:10px;background:#f1f4f2;padding:3px}.modes button{background:transparent;min-width:43px;height:32px;font-size:12px;font-weight:bold;color:#6c7f79;border:1px solid transparent;border-radius:8px;letter-spacing:.2px}.modes button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #52665c26;border:1px solid #cce1d6;color:#087550}.modes button:not(:disabled):hover{background:#e2efe9}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border-radius:12px;justify-content:center;font-weight:650;height:48px;font-size:16px;gap:8px}.btn svg{width:19px;height:19px}.on{background:#137956;color:white;border:1px solid #137956}.off{border:1px solid #e9b9b2;color:#b44636;background:#fff9f7}.on:enabled:hover{background:#096343}.off:enabled:hover{background:#ffeae4}.btn:disabled{color:#899892;background:#f1f4f2;border:1px solid #ecf0ee}.note{font-size:12px;margin-top:11px;min-height:19px;color:#637970}.note.alert{color:#aa5625}.demo{margin:16px 0 0;padding:13px 20px;background:#fff9e9;border-color:#f3e2ad;color:#765422;font-size:13px}.demo[hidden],#error[hidden]{display:none}.demo strong{display:block;margin-bottom:1px}.tools{flex-wrap:wrap}.tools label{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}.tools input{accent-color:#956525;width:17px;height:17px}.panel{margin-top:16px;padding:18px 22px}.panel h2{font-size:17px}.history{margin-top:10px}.hist{display:grid;align-items:center;grid-template-columns:1.5fr 1fr 1fr 95px;border-top:1px solid #edf0ef;padding:11px 0 6px;gap:8px;font-size:13px}.hist strong{font-weight:600}.hist .sub:last-child{text-align:right}.empty{text-align:center;color:#6b8179;padding:15px 0 10px;font-size:14px}.green{color:#138058}.orange{color:#9f5e19}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:19px 1px 30px;font-size:12px;color:#62776e}#error{margin-top:14px;padding:12px 18px;border-radius:10px;font-size:14px}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#143e33;color:white;z-index:4;max-width:92%;width:max-content;padding:12px 20px;border-radius:14px;box-shadow:0 3px 20px #133f322e;font-size:14px}#notice:empty{display:none}.mono{font-variant-numeric:tabular-nums}.scenery .flow{opacity:.15}body.watering .flow{opacity:1;stroke-dasharray:4 5;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){body.watering .flow{animation:none}}
+@media(max-width:1000px){.wrap{padding:0 18px}.grid{gap:10px}.card{padding:14px}.card .ico{padding:8px}.left{gap:7px}h3{font-size:16px}.state{padding:5px 8px;font-size:12px}.small,.desc{font-size:12px}.modes button{min-width:36px}.demo.row{flex-wrap:wrap}.scenery{width:60%}}
+@media(max-width:810px){.wrap{max-width:600px;padding:0 14px}header .wrap{min-height:62px}.brand{font-size:19px;gap:6px}.brand>svg{width:33px}.brand span,.rule,#clock,.wide{display:none}.net{font-size:12px}.banner{margin-top:15px;border-radius:18px}.banner .text{padding:20px}.scenery{width:75%;right:-15%;opacity:.73}.banner h1{font-size:26px;margin:4px 0 12px}.tag{font-size:12px;padding:5px 8px;background:#0b3a349e}.intro{font-size:12px}.grid{grid-template-columns:1fr;gap:12px}.topline{margin:19px 0 10px;flex-wrap:wrap;gap:3px}.topline h2{font-size:17px}.topline .sub{font-size:12px}.card{padding:17px 18px;border-radius:17px}.card .ico{padding:10px}.left{gap:11px}h3{font-size:19px}.state{font-size:13px;padding:6px 12px}.desc{margin:10px 0 5px;font-size:13px}.settings{margin-bottom:12px;padding-top:10px}.settings .small{font-size:13px}.modes button{min-width:49px;height:34px}.btn{height:46px}.demo{padding:14px}.panel{padding:16px}.hist{grid-template-columns:1.3fr 1fr;gap:3px}.hist span:nth-child(2){text-align:right}.hist span{font-size:12px}.tools{gap:7px}.foot{gap:4px}.meta{gap:5px}.note{min-height:0;margin-top:9px}.foot{display:grid}.net #live{margin-right:1px}}
+@media(max-width:420px){.scenery{width:89%;right:-22%;mask-image:linear-gradient(90deg,transparent,#000 43%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 43%)}.banner .text{padding:17px}.banner h1{font-size:23px}.net svg{display:none}.card .ico{padding:8px}h3{font-size:17px}.topline{display:block}.modes button{min-width:41px}.tag svg{display:none}}
+
+.levelbar{display:flex;align-items:center;gap:15px;border:1px solid #c0e5d5;border-radius:17px;margin:18px 0 0;padding:14px 21px;background:#e5f6ed;color:#115e48}
+.levelbar+.banner{margin-top:14px}.levelbar .bubble{width:44px;height:44px;padding:10px;border-radius:50%;background:#137956;color:#fff;flex:none}
+.levelbar svg{width:100%;height:100%}.levelbar strong{display:block;font-size:18px;line-height:1.45}.levelbar small{display:block;font-size:13px}
+.levelbar .rightmeta{margin-left:auto;text-align:right;font-size:12px;min-width:125px}.levelbar .rightmeta b{font-size:13px;display:block;letter-spacing:.6px}
+.levelbar.full{background:#fff0ea;border-color:#f5b9a5;color:#a2371b}.levelbar.full .bubble{background:#c3482c}
+.levelbar.missing{background:#fff8e8;border-color:#ead7a6;color:#88601d}.levelbar.missing .bubble{background:#ab771e}
+@media(max-width:680px){.levelbar{margin-top:12px;padding:12px;gap:9px;flex-wrap:wrap}.levelbar strong{font-size:16px}.levelbar small{font-size:12px}.levelbar .bubble{width:36px;height:36px;padding:7px}.levelbar .msg{flex:1;min-width:180px}.levelbar .rightmeta{width:100%;margin-left:45px;text-align:left;font-size:11px}.levelbar .rightmeta b{display:inline;font-size:11px;margin-right:7px}.levelbar+.banner{margin-top:11px}.top .state{font-size:12px;padding:5px 8px}}
+
+.sensors{display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border:1px solid #dce6e0;border-radius:17px;margin-top:14px;padding:17px 0}
+.metric{display:flex;align-items:center;padding:0 17px;justify-content:space-between;gap:6px}.metric+.metric{border-left:1px solid #e6ece9}.metric span{display:block;font-size:14px;font-weight:600}.metric small{display:block;font-size:12px;color:#637970}.metric b{font-size:27px;white-space:nowrap;letter-spacing:-1px}.metric em{font-style:normal;font-size:14px;letter-spacing:0;margin-left:3px}.metric:nth-child(1) b{color:#b75d2a}.metric:nth-child(2) b{color:#236b9e}.metric:nth-child(3) b{color:#177655}
+details{background:#fff;border:1px solid #dce6e0;border-radius:16px;margin:14px 0 0;padding:14px 20px}summary{font-weight:650;cursor:pointer}summary span{color:#217151;font-weight:500;font-size:14px;margin-left:12px}details p{font-size:13px;color:#516b62;margin:10px 0}
+.setup{display:flex;gap:11px;flex-wrap:wrap;align-items:end}.setup label{font-size:13px;flex:1;min-width:115px}.setup select,.setup input{font:inherit;display:block;width:100%;height:42px;background:#f5f9f7;border:1px solid #bfd5c9;color:#213c32;border-radius:9px;padding:7px}.setup .btn{font-size:14px;height:42px;padding:0 12px}
+@media(max-width:970px){.metric{flex-direction:column;text-align:center}.metric b{font-size:24px}}
+@media(max-width:620px){.sensors{padding:10px 1px}.metric{padding:2px;gap:0}.metric small{font-size:10px}.metric span{font-size:12px}.metric b{font-size:21px}.metric em{font-size:11px;margin-left:1px}.setup .btn{flex:1}details{padding:13px}summary span{margin-left:3px;font-size:12px}.topline .sub{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#116747"/><path d="M20 5C17 12 9 17 9 24a11 11 0 0 0 22 0c0-5-5-11-11-19" fill="#fff"/><path d="M15 28C16 18 23 21 27 16q1 14-11 13l7-7z" fill="#299a69"/></svg><div>Smart <b>Farm</b></div><span>NODE C</span></div><div class="net"><i class="led" id="live"></i><span id="connection">กำลังเชื่อมต่อ</span><span class="rule"></span><span id="clock" class="mono"></span></div></div></header>
+<main class="wrap">
+<section id="levelbar" class="levelbar missing" aria-label="สถานะลูกลอยถังเก็บน้ำ">
+  <div class="bubble"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5l-2 3zm6 3q2 3 4 0M12 1v2M3 5 1.5 8M21 5l1.5 3"/></svg></div>
+  <div class="msg"><strong id="waterTitle" role="alert">กำลังรอข้อมูลระดับน้ำ</strong><small id="waterText">ลูกลอยถังเก็บน้ำที่ Node B</small></div>
+  <div class="rightmeta"><b id="waterFrom">NODE B · ลูกลอย</b><span id="waterAge">รออัปเดต</span></div>
+</section>
+<section class="banner">
+<svg class="scenery" viewBox="0 0 700 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#459b8b"/><stop offset="1" stop-color="#dce7b0"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#114e43"/><stop offset=".55" stop-color="#114e43" stop-opacity="0"/></linearGradient>
+<linearGradient id="tank"><stop stop-color="#b8dbbd"/><stop offset=".47" stop-color="#eff6d3"/><stop offset="1" stop-color="#7db8a1"/></linearGradient>
+<g id="tree"><path d="M0 6V-32" stroke="#164a38" stroke-width="4"/><path d="M-10-7Q-22-8-15-22Q-13-40 0-47Q13-41 15-22Q21-7 10-7" fill="#256450"/><path d="M-11-10Q-20-20-1-43L-1-11Z" fill="#438966"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H700V200H0z"/>
+<circle cx="544" cy="57" r="37" fill="#d9e5aa" opacity=".23"/><circle cx="544" cy="57" r="26" fill="#ffebad"/>
+<path d="M210 66h95q-10-18-25-12q-16-27-41 1q-19-4-29 11M570 38h99q-10-11-29-10q-24-22-44 3q-17-3-26 7" fill="#deefd1" opacity=".52"/>
+<path d="M0 113Q128 25 224 78T384 69Q441 36 518 86Q551 96 610 67T700 70V201H0" fill="#50957b"/>
+<path d="M0 120Q145 88 212 115T390 112Q431 81 480 103Q558 119 650 79L700 69V200H0" fill="#347967"/>
+<path d="M0 152Q120 104 269 132T532 128L700 85V200H0" fill="#86b966"/>
+<path d="M0 187Q260 116 478 145T700 141V200H0" fill="#b1cd73"/>
+<g fill="none" stroke="#7da958" stroke-width="5"><path d="M176 201Q264 152 385 144M291 201Q327 169 406 145M389 201Q403 167 427 146M488 201Q482 163 446 147M570 201Q549 163 464 147M666 201Q610 161 490 148"/></g>
+<use href="#tree" x="636" y="123"/><use href="#tree" transform="translate(668 120) scale(1.45)"/><use href="#tree" transform="translate(697 128) scale(.92)"/>
+<path d="M568 89L601 116V142H535V115Z" fill="#fae8b3"/><path d="M568 89L603 115H647L612 89Z" fill="#efb568"/><path d="M600 115H643V140H600Z" fill="#bfce9c"/><path d="M531 116L568 87L604 116H648" fill="none" stroke="#174f43" stroke-width="6" stroke-linejoin="round"/><path fill="#2e685a" d="M559 119h17v23h-17zm52 3h14v10h-14z"/><path fill="#266858" d="M619 131q-23 1-18 13h57q3-13-12-14q-9-15-27 1"/>
+<g stroke="#235e52" stroke-width="5" fill="none"><path d="M331 106v48m52-48v45m-52-40 52 38m0-38-52 38m-12-41h78"/><path d="M357 110v19h48v21h51" stroke="#d6dfb3"/></g>
+<rect x="320" y="48" width="74" height="61" rx="9" fill="url(#tank)"/><rect x="315" y="45" width="84" height="11" rx="5" fill="#205d50"/><path d="M344 45v-5h26v5" fill="#174b42"/><path d="M320 64h74m-74 34h74" stroke="#7eac90" stroke-width="2"/><path d="M357 68q-19 23 0 25q19-2 0-25" fill="#268580"/>
+<g stroke-width="2.5" fill="none"><path d="M470 163v-21h13m-19 0h13" stroke="#1e604e" stroke-width="5"/><path class="flow" d="M470 142Q436 94 404 146M470 142Q452 109 431 150M470 142Q498 99 536 150M470 142Q487 113 508 152" stroke="#f6fff7" stroke-linecap="round"/></g>
+<use href="#tree" x="278" y="150"/><use href="#tree" transform="translate(244 144) scale(1.32)"/>
+<path d="M0 176Q128 111 318 157L443 200H0M479 200Q642 134 700 145V200" fill="#3a8b5c"/>
+<path d="M0 186Q135 123 326 183L375 200H0M546 200Q633 168 700 165V200" fill="#236a53"/>
+<path d="M429 40q5-3 11 3q4-9 11-8m-60-10q6-3 10 3q3-7 9-7" stroke="#215f53" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M0 0H700V200H0Z" fill="url(#fade)"/>
+</svg>
+<div class="text"><div class="intro">จุดควบคุมที่บ้าน · NODE C <b id="sim"></b></div><h1>ระบบควบคุมน้ำ</h1><div class="meta"><div class="tag" id="tank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c1 4 15 4 16 0V5M4 13q8 5 16 0"/></svg><span id="level">รอข้อมูลถัง</span></div><div class="tag" id="count">รอสถานะ</div></div></div>
+</section>
+<section class="sensors" aria-label="ค่าเซ็นเซอร์">
+<div class="metric"><div><span>อุณหภูมิ</span><small>DHT11 · บ้าน C</small></div><b><output id="temp">–</output><em>°C</em></b></div>
+<div class="metric"><div><span>ความชื้นอากาศ</span><small>DHT11 · บ้าน C</small></div><b><output id="humid">–</output><em>%RH</em></b></div>
+<div class="metric"><div><span>ความชื้นดิน</span><small id="soilFrom">แปลงปลูก · B</small></div><b><output id="soil">–</output><em>%</em></b></div>
+</section>
+<p id="error" class="warn" role="alert" hidden></p>
+<div class="topline"><h2>ควบคุมอุปกรณ์</h2><p class="sub" id="hint">สวิตช์ทั้ง 3 ตัวอยู่ที่บ้าน C · บิดไปที่ WEB เพื่อสั่งผ่านหน้าเว็บ</p></div>
+<div class="grid" id="devices"></div>
+<details id="automation"><summary>การพ่นหมอก <span id="ruleText">สั่งเอง</span></summary>
+<p id="why">เมื่ออยู่ WEB ให้ใช้ปุ่มเปิดหรือปิดได้ตามปกติ หากต้องการใช้ DHT11 สั่งหมอก ให้ปิดหมอกก่อนแล้วกำหนดเกณฑ์ทั้งสองค่า</p>
+<div class="setup"><label>เกณฑ์จาก DHT11<select id="measure"><option value="temp">อุณหภูมิ (°C)</option><option value="rh">ความชื้นอากาศ (%RH)</option></select></label>
+<label><span id="ls">เปิดเมื่อ ≥ (°C)</span><input id="start" type="number" min="0" max="50" step="1" inputmode="numeric"></label>
+<label><span id="le">ปิดเมื่อ ≤ (°C)</span><input id="stop" type="number" min="0" max="50" step="1" inputmode="numeric"></label>
+<button class="btn on" id="autoBtn" disabled>ใช้อัตโนมัติ</button>
+<button class="btn off" id="manualBtn" disabled>ยกเลิกและปิด</button></div>
+<p id="ruleHint"></p></details>
+<section id="demo" class="demo row" hidden><div><strong>ทดลองระบบ · ไม่ส่งคำสั่งไปยังบอร์ด</strong>กด ON / OFF / WEB ที่การ์ดเพื่อจำลองการบิดสวิตช์แต่ละตัว</div><div class="tools"><label><input id="full" type="checkbox">ถังเต็ม</label><label><input id="lostA" type="checkbox">ตัดสัญญาณ A</label><label><input id="lostB" type="checkbox">ตัดสัญญาณ B</label></div></section>
+<section class="panel"><div class="row"><h2>คำสั่งล่าสุด</h2><span class="sub">5 รายการจาก Node C</span></div><div class="history" id="history"></div></section>
+<div class="foot"><span id="radio">ESP-NOW</span><span>สถานะที่บอร์ดรายงาน · ไม่มีเซ็นเซอร์ยืนยันการไหล</span></div>
+</main><div id="notice" role="status"></div>
+<script>
+const DEMO=false;
+const $=id=>document.getElementById(id);
+const titles=['วาล์วอ่างเก็บน้ำ','สปริงเกอร์','วาล์วหมอก'];
+const glyphs=[
+'<path d="M2 12h3v8H2m20-8h-3v8h3M5 16h3m8 0h3M12 6v6M6 5h12M9 9h6"/><circle cx="12" cy="16" r="4"/>',
+'<path d="M7 22h10M12 21v-9m-4 0h8m-4-3V5M9 9Q5 3 2 8m13 1q4-6 7-1M2 11v1m20-1v1M5 3l1 .5M19 3l-1 .5M12 1v1"/>',
+'<path d="M3 6h8v4H3zM5 10v9h4v-9m2-2h2m2-2 2-1m-2 5 2 1M20 3l1-.5M20 13l1 .5M17 8h1M21 8h1M13 18h8m-10 3h7"/>'];
+const svg=s=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>';
+const onIcon=svg('<path d="M12 2v10M6.5 5a9 9 0 1 0 11 0"/>'),offIcon=svg('<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>');
+const names=['OFF','ON','WEB','FAULT','ON','…'];
+const results=['กำลังรอยืนยัน','ยืนยันแล้ว','ระงับการเปิด','ไม่ได้รับคำตอบ','ยกเลิกคำสั่ง','ยังไม่พร้อม','สถานะไม่ตรง'];
+const sources=['หน้าเว็บ',DEMO?'สวิตช์จำลอง':'สวิตช์จริง','ระบบป้องกัน','DHT11 ที่ C'];
+const now=()=>Date.now();
+let state,connected=false,noticeID,reading=false,fullCount=null;
+const empty=()=>({level:-1,levelAge:0,fullCount:0,fullAge:0,ch:0,d:[0,1,2].map(()=>({mode:5,paired:0,online:0,flags:0,pending:0,age:0,log:[]}))});
+const sending=[false,false,false];
+function tell(msg){$('notice').textContent=msg;clearTimeout(noticeID);noticeID=setTimeout(()=>$('notice').textContent='',3200)}
+function age(s){return s<3?'เมื่อสักครู่':s<60?s+' วิ. ที่แล้ว':s<3600?Math.floor(s/60)+' นาทีที่แล้ว':s<86400?Math.floor(s/3600)+' ชม. ที่แล้ว':Math.floor(s/86400)+' วันที่แล้ว'}
+function build(i){
+  let item=document.createElement('article');
+  item.className='card';item.style.cssText='--ink:'+['#206ca3','#19805b','#7a5ca0'][i]+';--tint:'+['#e4f2fd','#e0f6eb','#f1eafa'][i];
+  item.innerHTML='<div class="top"><div class="left"><div class="ico">'+svg(glyphs[i])+'</div><div><div class="eyebrow">ปลายทาง · NODE '+('ABB'[i])+'</div><h3>'+titles[i]+'</h3></div></div><span class="state" id="st'+i+'" aria-live="polite"></span></div>'+
+  '<p class="desc" id="desc'+i+'">รอสถานะ</p><div class="settings"><div class="row"><span class="small">'+(DEMO?'จำลองสวิตช์ C':'สวิตช์บ้าน C')+'</span><div class="modes" id="m'+i+'"></div></div></div>'+
+  '<div class="actions"><button disabled class="btn on" id="on'+i+'">'+onIcon+'เปิด</button><button disabled class="btn off" id="off'+i+'">'+offIcon+'ปิด</button></div><div class="note" id="note'+i+'"></div>';
+  $('devices').append(item);
+  [1,0,2].forEach(m=>{const b=document.createElement('button');b.textContent=names[m];b.disabled=!DEMO;b.id='m'+i+'x'+m;b.setAttribute('aria-label',titles[i]+' '+names[m]);if(DEMO)b.onclick=()=>selector(i,m);$('m'+i).append(b)});
+  ['on','off'].forEach(a=>{const b=$(a+i);b.setAttribute('aria-label',(a==='on'?'เปิด':'ปิด')+titles[i]);b.onclick=()=>act(i,a)});
+}
+[0,1,2].forEach(build);
+function paint(s){
+  state=s;
+  $('clock').textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const air=connected&&s.airOK;
+  $('temp').textContent=air?(s.t10/10).toFixed(1):'–';
+  $('humid').textContent=air?(s.rh10/10).toFixed(1):'–';
+  $('soil').textContent=connected&&s.soil>=0?s.soil:'–';
+  $('soilFrom').textContent=!connected||s.soil<0?'ขาดข้อมูล B':s.soilSim?'จำลอง · B':'แปลงปลูก · B';
+  const v2=s.d[2],active=connected&&s.rule>0;
+  $('ruleText').textContent=!connected?'รอข้อมูล':!active?'สั่งเอง':s.rule===6?'อัตโนมัติ · เปิด ≥ '+s.start+'°C ปิด ≤ '+s.stop+'°C':'อัตโนมัติ · เปิด ≤ '+s.start+'% ปิด ≥ '+s.stop+'%';
+  const why=!connected?'รอ Node C':v2.mode!==2?'บิดสวิตช์หมอกที่บ้านไป WEB ก่อน':!v2.online?'รอสถานะหมอกจาก B':!air?'รอค่า DHT11':v2.pending?'กำลังรอคำตอบ':v2.flags&1?'ปิดหมอกก่อนตั้งเกณฑ์ใหม่':'';
+  $('autoBtn').disabled=true;
+  $('manualBtn').disabled=!connected||(!active&&!(v2.pending>=6))||v2.mode!==2;
+  $('ruleHint').textContent='ยังไม่รองรับ DHT11 / Auto ในเฟิร์มแวร์ปัจจุบัน'; // 'อุณหภูมิที่เปิดต้องสูงกว่าค่าปิด ส่วนความชื้นที่เปิดต้องต่ำกว่าค่าปิด ใช้เลขจำนวนเต็ม';
+  const d=s.d, online=i=>connected&&d[i].online;
+  $('live').className='led '+(connected?'ok':'');
+  $('connection').textContent=!connected?'รอ Node C':DEMO?'โหมดจำลอง':s.cloud?'Render · Node C ออนไลน์':s.ap?'Wi-Fi ของ Node C':'Wi-Fi บ้าน · '+s.rssi+' dBm';
+  $('radio').textContent=!connected?'รอการเชื่อมต่อ':('ESP-NOW  ·  ช่อง '+s.ch+(DEMO?'  ·  โหมดจำลอง':s.cloud?'  ·  Wi-Fi ที่บ้าน '+s.rssi+' dBm':'  ·  MAC ของ C  '+s.mac));
+  const full=connected&&s.level===1, lost=!connected||s.level===-1;
+  const aBlock=!!(online(0)&&(d[0].flags&10));
+  const confirmed=online(0)&&!d[0].pending&&!(d[0].flags&1);
+  const headline=full?'น้ำเต็มถังแล้ว':lost?'ยังยืนยันระดับน้ำไม่ได้':'น้ำยังไม่เต็มถัง';
+  if($('waterTitle').textContent!==headline)$('waterTitle').textContent=headline;
+  $('levelbar').className='levelbar '+(full?'full':lost?'missing':'');
+  $('waterText').textContent=full?(confirmed?'ล็อกการเติมน้ำ · Node A รายงานวาล์วปิดแล้ว':'ล็อกการเติมน้ำ · ยังไม่ได้รับการยืนยันว่าปิดวาล์วแล้ว'):
+    !connected?'รอการเชื่อมต่อกับ Node C':lost?'ขาดข้อมูลลูกลอยจาก B · ระงับการเติมน้ำ':aBlock?'รอ Node A ยืนยันว่าพร้อมเติมน้ำ':'ลูกลอยยังไม่ถึงจุดเต็ม'+(s.fullCount?' · เต็มล่าสุด'+age(s.fullAge):'');
+  $('waterFrom').textContent='NODE B · ลูกลอย'+(DEMO||s.levelSim?' จำลอง':'');
+  $('waterAge').textContent=lost?'ไม่มีข้อมูลล่าสุด':'อัปเดต '+age(s.levelAge);
+  if(connected && fullCount!==null && s.fullCount>fullCount)tell(full?'น้ำเต็มถังแล้ว · ระงับการเติมน้ำ':'ลูกลอยแจ้งน้ำเต็มเมื่อสักครู่');
+  if(connected)fullCount=s.fullCount;
+  const sim=d.some((v,i)=>online(i)&&(v.flags&4));
+  $('sim').textContent=DEMO?' · ตัวอย่าง':sim?' · มีตัวรับทดสอบ':'';
+  $('level').textContent=full?'ล็อกการเติมน้ำ':lost?'รอข้อมูลลูกลอย':'ถังยังไม่เต็ม';
+  $('tank').className='tag'+(full||lost?' hot':'');
+  $('count').textContent=!connected?'รอเชื่อมต่อ':d.some(v=>!v.online)?'มีสถานะ '+d.filter(v=>v.online).length+' / 3 ชุด':'ทำงาน '+d.filter(v=>v.flags&1).length+' / 3 ชุด';
+  document.body.classList.toggle('watering',!!(online(1)&&(d[1].flags&1)));
+  let history=[];
+  d.forEach((v,i)=>{
+    const ok=online(i), on=ok&&(v.flags&1), waiting=connected&&(v.pending||sending[i]),blocked=!i&&(full||lost||aBlock||s.levelSim||(v.flags&4)), web=v.mode===2;
+    const bad=!ok||v.mode>=3||blocked;
+    let status=waiting?'รอยืนยัน':!connected?'ไม่ทราบ':!v.paired?'ยังไม่จับคู่':!ok?'ไม่ทราบ':on?'เปิดอยู่':'ปิดอยู่';
+    let color=waiting||!ok?'warn':on?'active':'';
+    const st=$('st'+i);
+    if(st.textContent!==status){st.className='state '+color;st.innerHTML='<i class="led"></i>'+status}
+    $('desc'+i).textContent=!connected?'ติดต่อ Node C ไม่ได้':!v.paired?'ตั้งค่า MAC ของบอร์ดปลายทาง':!ok?'ยังไม่มีคำยืนยันจาก Node '+('ABB'[i]):'ESP-NOW · '+((v.flags&4)?'ตัวรับทดสอบ':'บอร์ดจริง')+' · '+(v.age<2?'ตอบแล้ว':v.age+' วิ. ก่อน');
+    [0,1,2].forEach(m=>$('m'+i+'x'+m).setAttribute('aria-pressed',String(connected&&m===(v.mode===4?1:v.mode))));
+    $('on'+i).disabled=!!(!web||!ok||waiting||on||blocked);
+    $('off'+i).disabled=!!(!connected||!web||!v.paired||v.pending===3||(!waiting&&ok&&!on&&!(i===2&&active)));
+    let note=!connected?'รอให้ Node C เชื่อมต่ออีกครั้ง':v.mode===3?'หน้าสัมผัส ON กับ WEB ติดพร้อมกัน':v.mode===4?'บิดไป OFF ก่อน แล้วจึงบิด ON':v.mode===5?'กำลังอ่านตำแหน่งสวิตช์':blocked?(full?'ถังเต็ม · ล็อกคำสั่งเปิด':lost?'รอข้อมูลลูกลอยจาก B':'รอสถานะจาก A'):!v.paired?'จับคู่ผ่าน Serial Monitor':!ok?'ตรวจ MAC และช่องสัญญาณ':waiting?'กำลังตรวจสอบผลคำสั่ง':!web?(v.mode===1&&!on?'หากต้องการเริ่มใหม่ ให้บิด OFF แล้ว ON':'สั่งด้วยสวิตช์ · บิด WEB เพื่อใช้เว็บ'):(v.flags&4)?'โหมดทดสอบ · ไม่ยืนยันอุปกรณ์จริง':'ยืนยันจาก Node '+('ABB'[i]);
+    $('note'+i).className='note'+(bad?' alert':'');$('note'+i).textContent=note;
+    if(i===2&&active)$('note2').textContent='DHT11 ควบคุมอยู่ · กดสั่งเองเพื่อยกเลิก';
+    v.log.forEach(e=>history.push([i,...e]));
+  });
+  history.sort((x,y)=>x[1]-y[1]);
+  $('history').innerHTML=history.slice(0,5).map(([i,sec,kind,source,result])=>'<div class="hist"><strong>'+(kind===2?'เปิด':'ปิด')+titles[i]+'</strong><span class="sub">'+sources[source]+'</span><span class="'+(result===1?'green':'orange')+'">'+results[result]+'</span><span class="sub">'+age(sec)+'</span></div>').join('')||'<div class="empty">ยังไม่มีคำสั่งในรอบนี้</div>';
+}
+async function request(path,opts={}){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),3500);try{const r=await fetch(path,{...opts,signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error(String(r.status));return await r.text()}finally{clearTimeout(timer)}}
+function offline(){connected=false;$('error').hidden=false;$('error').textContent='ติดต่อ Node C ไม่ได้ · ระงับการสั่งงานจนกว่าจะได้รับข้อมูลใหม่';paint(state||empty())}
+async function refresh(){
+  if(DEMO||reading)return;
+  reading=true;
+  try{const s=JSON.parse(await request('/api/state'));if(s.connected===false){offline();$('error').textContent='Render พร้อมแล้ว · รอ Node C ส่งข้อมูลผ่าน HTTPS';return}connected=true;$('error').hidden=true;paint(s)}catch{offline()}finally{reading=false}
+}
+async function act(i,a){
+  if(!connected||$(a+i).disabled)return;
+  if(DEMO){simulate(i,a==='on',0);return}
+  sending[i]=true;paint(state);
+  try{await request('/api/action',{method:'POST',headers:{'X-Farm-Control':'1','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({id:i,action:a,epoch:state.d[i].epoch,session:state.session})})}
+  catch(e){if(e.message==='409')tell('คำสั่งถูกระงับ โปรดตรวจสวิตช์และสถานะอีกครั้ง');else{offline();tell('ยังยืนยันผลไม่ได้ ตรวจสถานะที่บอร์ดก่อนสั่งซ้ำ')}}
+  finally{setTimeout(()=>{sending[i]=false;refresh()},220)}
+}
+$('measure').onchange=()=>{
+ const t=$('measure').value==='temp';$('ls').textContent=t?'เปิดเมื่อ ≥ (°C)':'เปิดเมื่อ ≤ (%RH)';$('le').textContent=t?'ปิดเมื่อ ≤ (°C)':'ปิดเมื่อ ≥ (%RH)';
+ for(const k of ['start','stop']){$(k).value='';$(k).max=t?50:100}
+};
+$('manualBtn').onclick=()=>act(2,'off');
+$('autoBtn').onclick=async()=>{
+ const rule=$('measure').value,a=$('start').value,b=$('stop').value,x=Number(a),y=Number(b);
+ if(!a||!b||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||(rule==='temp'?(x>50||x<=y):(y>100||x>=y)))return tell('ตรวจค่าเปิดและปิดอีกครั้ง');
+ if(DEMO){demo.rule=rule==='temp'?6:7;demo.start=x;demo.stop=y;renderDemo();if(demo.rule===6?demo.t10>=x*10:demo.rh10<=x*10)simulate(2,true,3);return}
+ try{await request('/api/action',{method:'POST',headers:{'X-Farm-Control':'1','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({id:2,action:rule,epoch:state.d[2].epoch,start:x,stop:y})});tell('ส่งเกณฑ์แล้ว รอการยืนยันจาก C');setTimeout(refresh,240)}catch{tell('ยังตั้งเกณฑ์ไม่ได้ ตรวจสวิตช์และสถานะ B แล้วลองอีกครั้ง');refresh()}
+};
+if(!DEMO){refresh();setInterval(refresh,1300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+$('demo').hidden=true;
+$('hint').textContent='สวิตช์ทั้ง 3 ตัวอยู่ที่บ้าน C · เลือก WEB เพื่อสั่งงาน';
+
+</script>
+</body>
+</html>
